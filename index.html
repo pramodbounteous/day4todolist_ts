@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To Do App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <button onclick="showHome()">Home</button>
+    <button onclick="showAdd()">Add</button>
+</div>
+
+<div class="main">
+    <div id="home">
+        <div class="columns">
+            <div class="column">
+                <h3>To Do</h3>
+                <div id="todo"></div>
+            </div>
+            <div class="column">
+                <h3>In Progress</h3>
+                <div id="inprogress"></div>
+            </div>
+            <div class="column">
+                <h3>Done</h3>
+                <div id="done"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="add" class="hidden">
+        <h2>Add Task</h2>
+        <input id="addTitle" placeholder="Task Title">
+        <textarea id="addDesc" placeholder="Description"></textarea>
+        <input id="addTime" type="number" placeholder="Time to finish (minutes)">
+        <button class="submit" onclick="addTask()">Add Task</button>
+    </div>
+
+    <div id="detail" class="hidden">
+        <h2 id="detailTitle"></h2>
+        <p id="detailDesc"></p>
+        <p id="detailTime"></p>
+        <select id="detailStatus" onchange="updateStatus()">
+            <option value="todo">To Do</option>
+            <option value="inprogress">In Progress</option>
+            <option value="done">Done</option>
+        </select>
+        <button class="delete" onclick="deleteTask()">Delete Task</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
